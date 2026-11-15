@@ -13,8 +13,8 @@ importers:
   .:
     dependencies:
       '@bitbaum/ai-kit':
-        specifier: ^1.30.0
-        version: 1.30.0(react@19.2.8)
+        specifier: ^1.31.0
+        version: 1.31.0(react@19.2.8)
       drizzle-orm:
         specifier: ^0.45.2
         version: 0.45.2(postgres@3.4.9)
@@ -276,8 +276,8 @@ packages:
   '@bcoe/v8-coverage@0.2.3':
     resolution: {integrity: sha512-0hYQ8SB4Db5zvZB4axdMHGwEaQjkZzFjQiN9LVYvIFB2nSUHW9tYpxWriPrWDASIxiaXax83REcLxuSdnGPZtw==}
 
-  '@bitbaum/ai-kit@1.30.0':
-    resolution: {integrity: sha512-FztV6qTYyfDUykxV8PJB6fXT8E0luKrBrBqEVX05uJFl8XFplbK201FDGuk03S1saaRZY3crqf6J/ztGGZ2ISg==}
+  '@bitbaum/ai-kit@1.31.0':
+    resolution: {integrity: sha512-iBCrO2Qply/1VDlQ4xAZTvx/uKOo7/U9pIAV3bh2MLbXTqCfibxoTee3Une8nRqGaEjDNUeXy8kMmIkkWd/fmA==}
     engines: {node: '>=20'}
     peerDependencies:
       react: '>=18'
@@ -3722,7 +3722,7 @@ snapshots:
 
   '@bcoe/v8-coverage@0.2.3': {}
 
-  '@bitbaum/ai-kit@1.30.0(react@19.2.8)':
+  '@bitbaum/ai-kit@1.31.0(react@19.2.8)':
     dependencies:
       '@mozilla/readability': 0.6.0
       ai-forms: 0.1.3(react@19.2.8)
