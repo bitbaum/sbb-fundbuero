@@ -32,6 +32,17 @@ export const LOCALE_NAMES: Record<Locale, string> = {
 };
 
 const de = {
+  'voice.voice': 'Sprechen statt tippen',
+  'voice.voiceStop': 'Aufnahme beenden',
+  'voice.listening': 'Hört zu …',
+  'voice.dismiss': 'Schliessen',
+  'voice.retryTake': 'Nochmals versuchen',
+  'voice.mic':
+    'Kein Zugriff auf das Mikrofon. Bitte erlauben Sie es in den Browser-Einstellungen oder tippen Sie.',
+  'voice.silence': 'Nichts gehört. Bitte nochmals sprechen oder tippen.',
+  'voice.unavailable':
+    'Diktieren ist in diesem Browser nicht verfügbar. Die Diktierfunktion Ihrer Tastatur funktioniert weiterhin.',
+
   'nav.back': 'Zurück',
   'nav.next': 'Weiter',
 
@@ -286,6 +297,16 @@ const de = {
 export type MessageKey = keyof typeof de;
 
 const fr: Record<MessageKey, string> = {
+  'voice.voice': 'Parler au lieu de taper',
+  'voice.voiceStop': 'Arrêter l’enregistrement',
+  'voice.listening': 'À l’écoute …',
+  'voice.dismiss': 'Fermer',
+  'voice.retryTake': 'Réessayer',
+  'voice.mic': 'Pas d’accès au microphone. Autorisez-le dans les réglages du navigateur ou tapez.',
+  'voice.silence': 'Rien entendu. Veuillez parler à nouveau ou taper.',
+  'voice.unavailable':
+    'La dictée n’est pas disponible dans ce navigateur. La dictée de votre clavier fonctionne toujours.',
+
   'nav.back': 'Retour',
   'nav.next': 'Continuer',
 
@@ -527,6 +548,16 @@ const fr: Record<MessageKey, string> = {
 };
 
 const it: Record<MessageKey, string> = {
+  'voice.voice': 'Parlare invece di digitare',
+  'voice.voiceStop': 'Interrompi registrazione',
+  'voice.listening': 'In ascolto …',
+  'voice.dismiss': 'Chiudi',
+  'voice.retryTake': 'Riprova',
+  'voice.mic': 'Nessun accesso al microfono. Lo consenta nelle impostazioni del browser o digiti.',
+  'voice.silence': 'Non si è sentito nulla. Parli di nuovo o digiti.',
+  'voice.unavailable':
+    'La dettatura non è disponibile in questo browser. La dettatura della tastiera funziona comunque.',
+
   'nav.back': 'Indietro',
   'nav.next': 'Avanti',
 
@@ -767,6 +798,16 @@ const it: Record<MessageKey, string> = {
 };
 
 const en: Record<MessageKey, string> = {
+  'voice.voice': 'Speak instead of typing',
+  'voice.voiceStop': 'Stop recording',
+  'voice.listening': 'Listening …',
+  'voice.dismiss': 'Dismiss',
+  'voice.retryTake': 'Try again',
+  'voice.mic': 'No access to the microphone. Allow it in your browser settings, or type instead.',
+  'voice.silence': 'Nothing heard. Please speak again, or type.',
+  'voice.unavailable':
+    'Dictation is not available in this browser. Your keyboard’s dictation still works.',
+
   'nav.back': 'Back',
   'nav.next': 'Continue',
 

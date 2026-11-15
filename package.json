@@ -26,6 +26,7 @@
   },
   "dependencies": {
     "@bitbaum/ai-kit": "^1.30.0",
+    "@bitbaum/chatkit": "^0.44.0",
     "drizzle-orm": "^0.45.2",
     "next": "^16.4.1",
     "postgres": "^3.4.9",
