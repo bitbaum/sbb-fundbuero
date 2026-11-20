@@ -2,6 +2,7 @@
 
 import { useId, useState } from 'react';
 
+import { ProseField } from '@/components/ui/ProseField';
 import { useT } from '@/lib/i18n/LocaleProvider';
 import { offsetToIso, type ReportDraft } from '@/lib/report-flow';
 import type { MessageKey } from '@/lib/i18n';
@@ -40,11 +41,8 @@ import type { MessageKey } from '@/lib/i18n';
  *
  * ── VOICE ───────────────────────────────────────────────────────────────────
  *
- * There is no microphone button, on purpose. Every phone's keyboard already
- * has dictation, wired to the OS speech engine the person has already granted
- * permission to and already knows how to use. A bespoke recorder would mean a
- * second permission prompt, an audio upload, and a transcript this product
- * would then have to store — for no gain over a textarea.
+ * The box is `ProseField`, so it has chatkit's microphone, on the browser's
+ * own recogniser only: no audio upload, no stored transcript (see ProseField).
  */
 
 /** Fields the client will apply. Mirrors the server registry deliberately. */
@@ -134,22 +132,16 @@ export function DescribeFirst({
   return (
     <section className="mb-app-lg rounded-app-lg border border-app-cloud bg-app-milk p-app-md">
       <h2 className="text-app-base font-bold text-app-charcoal">{t('assist.title')}</h2>
-      <p className="mt-app-xs text-app-sm text-app-granite" id={`${fieldId}-hint`}>
-        {t('assist.hint')}
-      </p>
-
-      <label className="sr-only" htmlFor={fieldId}>
-        {t('assist.title')}
-      </label>
-      <textarea
+      <ProseField
         id={fieldId}
+        ariaLabel={t('assist.title')}
+        hint={t('assist.hint')}
         value={text}
-        onChange={(e) => setText(e.target.value)}
+        onValueChange={setText}
         rows={3}
         disabled={busy}
-        aria-describedby={`${fieldId}-hint`}
         placeholder={t('assist.placeholder')}
-        className="input-app mt-app-sm w-full"
+        className="mt-app-sm"
       />
 
       <button

@@ -24,6 +24,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { DescribeFirst } from '@/components/report/DescribeFirst';
+import { ProseField } from '@/components/ui/ProseField';
 import { useLocale, useT } from '@/lib/i18n/LocaleProvider';
 import {
   REPORT_STEPS,
@@ -496,21 +497,17 @@ function ItemStep({
         </div>
       </fieldset>
 
-      <Field
-        id="description"
-        label={t('report.field.description')}
-        hint={t('report.field.descriptionHint')}
-      >
-        <textarea
+      <div className="mb-5">
+        <ProseField
           id="description"
-          aria-describedby="description-hint"
+          label={t('report.field.description')}
+          hint={t('report.field.descriptionHint')}
           rows={3}
           maxLength={500}
-          className="input-app w-full"
           value={draft.description}
-          onChange={(e) => onChange({ description: e.target.value })}
+          onValueChange={(description) => onChange({ description })}
         />
-      </Field>
+      </div>
 
       {/* The single most valuable field, so it is on the same screen as the
           description rather than buried behind "advanced". */}
