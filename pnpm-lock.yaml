@@ -13,11 +13,11 @@ importers:
   .:
     dependencies:
       '@bitbaum/ai-kit':
-        specifier: ^1.30.0
-        version: 1.30.0(react@19.2.8)
+        specifier: ^1.31.0
+        version: 1.31.0(react@19.2.8)
       '@bitbaum/chatkit':
         specifier: ^0.44.0
-        version: 0.44.0(react@19.2.8)
+        version: 0.44.1(react@19.2.8)
       drizzle-orm:
         specifier: ^0.45.2
         version: 0.45.2(postgres@3.4.9)
@@ -279,8 +279,8 @@ packages:
   '@bcoe/v8-coverage@0.2.3':
     resolution: {integrity: sha512-0hYQ8SB4Db5zvZB4axdMHGwEaQjkZzFjQiN9LVYvIFB2nSUHW9tYpxWriPrWDASIxiaXax83REcLxuSdnGPZtw==}
 
-  '@bitbaum/ai-kit@1.30.0':
-    resolution: {integrity: sha512-FztV6qTYyfDUykxV8PJB6fXT8E0luKrBrBqEVX05uJFl8XFplbK201FDGuk03S1saaRZY3crqf6J/ztGGZ2ISg==}
+  '@bitbaum/ai-kit@1.31.0':
+    resolution: {integrity: sha512-iBCrO2Qply/1VDlQ4xAZTvx/uKOo7/U9pIAV3bh2MLbXTqCfibxoTee3Une8nRqGaEjDNUeXy8kMmIkkWd/fmA==}
     engines: {node: '>=20'}
     peerDependencies:
       react: '>=18'
@@ -288,8 +288,8 @@ packages:
       react:
         optional: true
 
-  '@bitbaum/chatkit@0.44.0':
-    resolution: {integrity: sha512-T//C3SMZ5x3tG/Sswt1X1P6Vz3OLgKk7wRmivbNrklT4SZ4IHDW30eAHVYCMbz1oeO4vDGKEDQ+zKlPTlsIMVw==}
+  '@bitbaum/chatkit@0.44.1':
+    resolution: {integrity: sha512-qiAU0sEnIYeHjQYEXzY25cu9qDv0B+PqUHaZfuOduQJJ6ztXPrH7saFZqUq3HsKYGj8LNESvJInP0GbJmeScXg==}
     engines: {node: '>=20'}
     hasBin: true
     peerDependencies:
@@ -3815,7 +3815,7 @@ snapshots:
 
   '@bcoe/v8-coverage@0.2.3': {}
 
-  '@bitbaum/ai-kit@1.30.0(react@19.2.8)':
+  '@bitbaum/ai-kit@1.31.0(react@19.2.8)':
     dependencies:
       '@mozilla/readability': 0.6.0
       ai-forms: 0.1.3(react@19.2.8)
@@ -3825,7 +3825,7 @@ snapshots:
     transitivePeerDependencies:
       - canvas
 
-  '@bitbaum/chatkit@0.44.0(react@19.2.8)':
+  '@bitbaum/chatkit@0.44.1(react@19.2.8)':
     dependencies:
       '@bitbaum/threadkit': 0.1.2
       pdfjs-dist: 6.5.438
