@@ -25,14 +25,14 @@
     "db:purge": "tsx scripts/purge-expired.ts"
   },
   "dependencies": {
-    "@bitbaum/ai-kit": "^1.41.0",
+    "@bitbaum/ai-kit": "^1.42.0",
     "drizzle-orm": "^0.45.2",
     "next": "^16.4.1",
     "postgres": "^3.4.9",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "zod": "^4.6.6",
-    "@bitbaum/chatkit": "^0.57.0"
+    "@bitbaum/chatkit": "^0.58.0"
   },
   "devDependencies": {
     "@types/jest": "^29.5.14",
