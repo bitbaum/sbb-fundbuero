@@ -13,7 +13,7 @@ importers:
   .:
     dependencies:
       '@bitbaum/ai-kit':
-        specifier: ^1.44.0
+        specifier: ^1.44.1
         version: 1.44.1(react@19.2.8)
       '@bitbaum/chatkit':
         specifier: ^0.67.1
