@@ -45,6 +45,13 @@ export interface Tenant {
    * deployed publicly.
    */
   isConcept: boolean;
+  /**
+   * The operator's own, real lost-property service, or `null` for a fictional
+   * operator. Nothing here handles real lost property, so every surface that
+   * could be mistaken for the real thing points a person who actually lost
+   * something to this address.
+   */
+  lostPropertyUrl: string | null;
 }
 
 export const TENANTS: Record<TenantId, Tenant> = {
@@ -63,6 +70,7 @@ export const TENANTS: Record<TenantId, Tenant> = {
     operatorCode: 'NB',
     themeColor: '#0B4F8F',
     isConcept: false,
+    lostPropertyUrl: null,
   },
 
   /**
@@ -75,11 +83,13 @@ export const TENANTS: Record<TenantId, Tenant> = {
     wordmark: 'SBB',
     legalName: 'Schweizerische Bundesbahnen SBB',
     productName: 'SBB Fundbüro',
-    description: 'Schnell und einfach verlorene Gegenstände melden — direkt in der App.',
+    description:
+      'Unabhängiges Konzept, kein Angebot der SBB: Verlorenes melden, solange der Zug noch unterwegs ist.',
     locale: 'de-CH',
     operatorCode: 'SBB',
     themeColor: '#EB0000',
     isConcept: true,
+    lostPropertyUrl: 'https://www.sbb.ch/fundservice',
   },
 };
 

@@ -1,24 +1,46 @@
+import { translator } from '@/lib/i18n';
+import { resolveLocale } from '@/lib/i18n/server';
 import { tenant } from '@/lib/tenant';
 
 /**
- * Renders only for tenants that carry a third-party trademark.
+ * The line at the top of every page: this is a concept, nobody acts on a
+ * report.
  *
- * A pitch build looks exactly like the real product — that is the point, and
- * it is also the risk. Anyone who reaches it outside the meeting has no way to
- * tell it is not operated by the company whose name is on it. This states so
- * on every screen; `robots: noindex` in layout.tsx keeps it out of search.
+ * It renders for EVERY tenant, because the statement is true of every build:
+ * no railway runs this, so a report filed here reaches no crew. It used to
+ * render only for a tenant carrying a third-party trademark, and only in the
+ * app shell — so the website said "crew see the report in real time" above a
+ * form that anyone could fill in, and the one sentence saying otherwise sat in
+ * the footer.
+ *
+ * A tenant with `isConcept: true` adds that this is not that operator's site,
+ * and a tenant with a real lost-property service links to it, so a person who
+ * actually lost something is one tap from the place that can help.
  */
-export function ConceptNotice() {
-  if (!tenant.isConcept) return null;
+export async function ConceptNotice() {
+  const t = translator(await resolveLocale());
+  const named = (key: 'app.conceptNotOperator' | 'app.conceptRealService') =>
+    t(key).replace('{operator}', tenant.wordmark);
 
   return (
     <p
       role="note"
-      className="bg-app-charcoal text-white text-app-xs text-center px-4 py-1.5 leading-snug"
+      className="bg-app-charcoal px-4 py-1.5 text-center text-app-xs leading-snug text-white"
     >
-      {/* "von <Name>" avoids the genitive, which would require declining the
-          operator's name — and the name is a free string we cannot decline. */}
-      Unabhängiges Konzept — kein offizielles Produkt von {tenant.wordmark}.
+      {t('app.conceptNotice')}
+      {tenant.isConcept && ` ${named('app.conceptNotOperator')}`}
+      {tenant.lostPropertyUrl && (
+        <>
+          {' '}
+          <a
+            href={tenant.lostPropertyUrl}
+            rel="noreferrer"
+            className="underline underline-offset-2"
+          >
+            {named('app.conceptRealService')}
+          </a>
+        </>
+      )}
     </p>
   );
 }

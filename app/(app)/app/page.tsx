@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { ReportFlow } from '@/components/report/ReportFlow';
 import { translate, translator } from '@/lib/i18n';
 import { resolveLocale } from '@/lib/i18n/server';
+import { tenant } from '@/lib/tenant';
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await resolveLocale();
@@ -38,6 +39,12 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function Page() {
   const locale = await resolveLocale();
   const t = translator(locale);
+  const realService = tenant.lostPropertyUrl
+    ? {
+        url: tenant.lostPropertyUrl,
+        label: t('app.conceptRealService').replace('{operator}', tenant.wordmark),
+      }
+    : null;
 
   return (
     <div className="site-width py-0 md:py-app-2xl">
@@ -63,7 +70,7 @@ export default async function Page() {
           </header>
 
           <div className="app-canvas md:mt-app-xl">
-            <ReportFlow />
+            <ReportFlow realService={realService} />
           </div>
         </div>
 

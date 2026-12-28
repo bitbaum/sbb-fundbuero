@@ -68,7 +68,11 @@ const de = {
   'area.entrance': 'Einstieg',
   'area.unknown': 'Weiss nicht',
 
-  'app.conceptNotice': 'Unabhängiges Konzept — kein offizielles Produkt',
+  'app.conceptNotice':
+    'Unabhängiges Konzept, kein Dienst im Betrieb: Kein Bahnpersonal sieht eine Meldung, und niemand sucht.',
+  'app.conceptNotOperator': 'Keine offizielle Seite von {operator}.',
+  'app.conceptRealService': 'Wirklich etwas verloren? Zum Fundservice von {operator}',
+  'app.conceptTitle': 'Konzept, kein Dienst',
   'app.skipToContent': 'Zum Inhalt springen',
 
   'nav.report': 'Melden',
@@ -80,7 +84,7 @@ const de = {
   'report.step.journey': 'Welche Fahrt?',
   'report.step.what': 'Was haben Sie verloren?',
   'report.step.where': 'Wo im Fahrzeug?',
-  'report.step.contact': 'Wie erreichen wir Sie?',
+  'report.step.contact': 'Ihre Kontaktangabe',
   'report.field.station': 'Haltestelle',
   'report.field.stationHint': 'Wo sind Sie eingestiegen oder ausgestiegen?',
   'report.field.time': 'Ungefähre Zeit',
@@ -94,11 +98,12 @@ const de = {
   'report.field.seat': 'Sitzplatz',
   'report.field.email': 'E-Mail',
   'report.field.phone': 'Telefon',
-  'report.submit': 'Verlust melden',
+  'report.submit': 'Probemeldung senden',
   'report.submitting': 'Wird gemeldet…',
-  'report.success.title': 'Meldung erfasst',
+  'report.success.title': 'Probemeldung gespeichert',
   'report.success.reference': 'Ihre Referenz',
-  'report.success.keepReference': 'Notieren Sie diese Referenz — damit fragen Sie den Status ab.',
+  'report.success.keepReference':
+    'Dies ist eine Demonstration: Kein Bahnpersonal hat die Meldung erhalten, niemand sucht nach dem Gegenstand, und niemand meldet sich bei Ihnen. Wer wirklich etwas verloren hat, wendet sich an das Fundbüro des Bahnunternehmens.',
 
   'trip.suggest.heading': 'Welche Fahrt war es?',
   'trip.suggest.none': 'Keine Fahrt gefunden. Bitte Zeit oder Haltestelle anpassen.',
@@ -132,25 +137,26 @@ const de = {
   'staff.notFound': 'Nicht gefunden',
 
   'error.generic': 'Etwas ist schiefgelaufen. Bitte nochmals versuchen.',
-  'error.offline': 'Keine Verbindung. Ihre Meldung wird gesendet, sobald Sie wieder online sind.',
-  'error.queued': 'Offline gespeichert — wird automatisch gesendet.',
+  'error.offline':
+    'Keine Verbindung. Die Meldung wurde nicht bestätigt und wird nicht nachgesendet; bitte später nochmals ausfüllen.',
+  'error.queued': 'Meldung nicht gesendet',
   'error.required': 'Dieses Feld wird benötigt.',
-  'error.contactRequired':
-    'Bitte E-Mail oder Telefon angeben, sonst können wir Sie nicht erreichen.',
+  'error.contactRequired': 'Bitte E-Mail oder Telefon angeben.',
 
-  'privacy.retention': 'Ihre Kontaktdaten werden nach Abschluss automatisch gelöscht.',
+  'privacy.retention':
+    'Was Sie eingeben, wird in der Datenbank dieser Demonstration gespeichert und nach {days} Tagen automatisch gelöscht. Kein Bahnunternehmen erhält es. Zum Ausprobieren genügt eine erfundene Adresse.',
 
   // ── Website (public site, not the app) ─────────────────────────────────────
   'site.nav.home': 'Start',
   'site.nav.how': 'So funktioniert es',
   'site.nav.research': 'Forschung',
-  'site.nav.app': 'Verlust melden',
+  'site.nav.app': 'Meldung ausprobieren',
   'site.skipToContent': 'Zum Inhalt springen',
 
   'site.hero.title': 'Liegengeblieben ist nicht verloren.',
   'site.hero.lead':
     'Wer etwas im Zug vergisst, hat keinen Weg, die Person zu erreichen, die es findet. Genau diese Lücke schliesst dieses Konzept — in einem Schritt, solange die Fahrt noch läuft.',
-  'site.hero.cta': 'Verlust melden',
+  'site.hero.cta': 'Meldung ausprobieren',
   'site.hero.ctaSecondary': 'Die Belege ansehen',
 
   'site.problem.title': 'Das Problem ist nicht das Zuordnen.',
@@ -164,15 +170,15 @@ const de = {
   'site.thesis.source': 'Quelle',
 
   'site.steps.title': 'Ein Schritt, während der Zug noch fährt',
-  'site.steps.1.title': 'Die Fahrt ist bereits bekannt',
+  'site.steps.1.title': 'Die Meldung hängt an der Fahrt',
   'site.steps.1.body':
-    'Aus Ticket, EasyRide-Check-in oder der zuletzt gewählten Verbindung ergibt sich Zug und Zeit. Ohne Ticket lässt sich die Fahrt aus dem echten Fahrplan auswählen.',
-  'site.steps.2.title': 'Melden mit einer Eingabe',
+    'Haltestelle und ungefähre Zeit genügen: Das Formular schlägt dazu Fahrten aus dem veröffentlichten Fahrplan vor. In dieser Demonstration ist der Fahrplan nur für einzelne Tage von Hand geladen (Stand 28.12.2026: zuletzt für den 12.09.2026); für andere Tage erscheint kein Vorschlag. Die Übernahme aus Ticket oder Check-in ist entworfen, nicht gebaut.',
+  'site.steps.2.title': 'Melden ohne Konto',
   'site.steps.2.body':
-    'Kategorie und kurze Beschreibung genügen. Kein Konto, kein Formular über mehrere Seiten.',
-  'site.steps.3.title': 'Die Meldung erreicht, wer in der Nähe ist',
+    'Kategorie, kurze Beschreibung und eine Kontaktangabe genügen. Kein Konto; vier kurze Schritte auf einer Seite.',
+  'site.steps.3.title': 'Die Meldung soll erreichen, wer in der Nähe ist',
   'site.steps.3.body':
-    'Das Zugpersonal sieht die Meldung in Echtzeit und kann suchen, bevor der Zug die Wendestelle erreicht. Mitreisende auf derselben Fahrt können sich freiwillig benachrichtigen lassen.',
+    'Gebaut ist eine Personalansicht, auf der die Meldung sofort erscheint, damit das Zugpersonal suchen kann, bevor der Zug die Wendestelle erreicht. Kein Bahnunternehmen setzt sie ein: Heute sucht niemand. Die freiwillige Benachrichtigung von Mitreisenden ist entworfen, nicht gebaut.',
 
   'site.notify.title': 'Wer benachrichtigt wird — und wer nicht',
   'site.notify.crew': 'Zugpersonal auf dieser Fahrt',
@@ -189,7 +195,7 @@ const de = {
 
   'site.research.title': 'Woran wir uns halten',
   'site.research.lead':
-    'Jede Zahl auf dieser Seite hat eine Quelle, oder sie ist als Annahme gekennzeichnet. Das ist keine Haltung, sondern ein Test, der den Build rot macht.',
+    'Jede Zahl auf dieser Seite trägt eine Quelle, oder sie ist als Annahme gekennzeichnet. Ein Test verlangt die Quellenangabe; ob die Quelle die Zahl noch trägt, prüft er nicht.',
   'site.research.published': 'Belegt',
   'site.research.measured': 'Hier gemessen',
   'site.research.assumption': 'Annahme — nicht gemessen',
@@ -203,7 +209,7 @@ const de = {
 
   'site.status.title': 'Was läuft, und was entworfen ist',
   'site.status.lead':
-    'Ein Konzept, das nicht sagt, welche Hälfte bereits existiert, ist eine Attrappe mit besserem Satz. Darum steht es an jedem Punkt.',
+    'Ein Konzept, das nicht sagt, welche Hälfte bereits existiert, ist eine Attrappe mit besserem Satz. Darum steht es an jedem Punkt. «Gebaut» heisst: läuft in dieser Demonstration, nicht bei einem Bahnunternehmen.',
   'site.status.built': 'Gebaut und lauffähig',
   'site.status.designed': 'Entworfen, nicht gebaut',
 
@@ -258,17 +264,17 @@ const de = {
     'Meldungen, Bilder und Kontaktdaten tragen eine Löschfrist als Datenbankspalte, mit geplanter Löschung.',
   'site.footer.language': 'Sprache',
 
-  'site.app.title': 'Verlust melden',
+  'site.app.title': 'Verlustmeldung ausprobieren',
   'site.app.lead':
-    'Zwei Minuten, kein Konto. Wenn Sie die Fahrt noch wissen, genügt sie — sonst hilft der Fahrplan weiter.',
+    'Vier kurze Schritte, kein Konto: Fahrt, Gegenstand, Ort im Fahrzeug, Kontakt. Wenn Sie die Fahrt nicht mehr wissen, geht es auch ohne.',
   'site.app.asideTitle': 'Was danach passiert',
   'site.app.asideBody':
-    'Das Zugpersonal auf dieser Fahrt sieht die Meldung in Echtzeit und kann suchen, bevor der Zug die Wendestelle erreicht. Sie erhalten eine Referenznummer; Ihre Angaben bleiben privat.',
+    'In dieser Demonstration: Die Meldung wird gespeichert und erscheint auf einer Personalansicht, die kein Bahnunternehmen einsetzt. Niemand sucht, niemand meldet sich bei Ihnen. Sie erhalten eine Referenznummer.',
 
   // ── Free-text report assistant ─────────────────────────────────────────────
   'assist.title': 'Lieber in eigenen Worten?',
   'assist.hint':
-    'Beschreiben Sie, was passiert ist — die Angaben unten werden daraus vorausgefüllt. Sie können alles ändern.',
+    'Beschreiben Sie, was passiert ist — die Angaben unten werden daraus vorausgefüllt. Sie können alles ändern. Ihr Text wird dafür an einen externen KI-Dienst gesendet.',
   'assist.placeholder':
     'Zum Beispiel: Ich habe heute Morgen um kurz vor acht meinen schwarzen Rucksack im IC 8 von Bern nach Zürich liegen lassen, im Wagen 5.',
   'assist.action': 'Formular ausfüllen',
@@ -332,7 +338,12 @@ const fr: Record<MessageKey, string> = {
   'area.entrance': 'Entrée',
   'area.unknown': 'Je ne sais pas',
 
-  'app.conceptNotice': 'Concept indépendant — pas un produit officiel',
+  'app.conceptNotice':
+    'Concept indépendant, pas un service en exploitation : aucun personnel ferroviaire ne voit les signalements et personne ne cherche.',
+  'app.conceptNotOperator': 'Ce n’est pas un site officiel de {operator}.',
+  'app.conceptRealService':
+    'Vraiment perdu quelque chose ? Vers le service des objets trouvés de {operator}',
+  'app.conceptTitle': 'concept, pas un service',
   'app.skipToContent': 'Aller au contenu',
 
   'nav.report': 'Signaler',
@@ -344,7 +355,7 @@ const fr: Record<MessageKey, string> = {
   'report.step.journey': 'Quel trajet ?',
   'report.step.what': "Qu'avez-vous perdu ?",
   'report.step.where': 'Où dans le véhicule ?',
-  'report.step.contact': 'Comment vous joindre ?',
+  'report.step.contact': 'Vos coordonnées',
   'report.field.station': 'Arrêt',
   'report.field.stationHint': 'Où êtes-vous monté ou descendu ?',
   'report.field.time': 'Heure approximative',
@@ -358,11 +369,12 @@ const fr: Record<MessageKey, string> = {
   'report.field.seat': 'Place',
   'report.field.email': 'E-mail',
   'report.field.phone': 'Téléphone',
-  'report.submit': 'Signaler la perte',
+  'report.submit': 'Envoyer le signalement d’essai',
   'report.submitting': 'Envoi en cours…',
-  'report.success.title': 'Signalement enregistré',
+  'report.success.title': 'Signalement d’essai enregistré',
   'report.success.reference': 'Votre référence',
-  'report.success.keepReference': 'Notez cette référence — elle permet de suivre le statut.',
+  'report.success.keepReference':
+    'Ceci est une démonstration : aucun personnel ferroviaire n’a reçu le signalement, personne ne cherche l’objet et personne ne vous contactera. Si vous avez vraiment perdu quelque chose, adressez-vous au service des objets trouvés de l’entreprise ferroviaire.',
 
   'trip.suggest.heading': 'De quel trajet s’agissait-il ?',
   'trip.suggest.none': "Aucun trajet trouvé. Ajustez l'heure ou l'arrêt.",
@@ -396,25 +408,26 @@ const fr: Record<MessageKey, string> = {
   'staff.notFound': 'Non trouvé',
 
   'error.generic': "Une erreur s'est produite. Veuillez réessayer.",
-  'error.offline': 'Hors ligne. Votre signalement sera envoyé dès le retour du réseau.',
-  'error.queued': 'Enregistré hors ligne — sera envoyé automatiquement.',
+  'error.offline':
+    'Hors ligne. Le signalement n’a pas été confirmé et ne sera pas renvoyé ; veuillez le refaire plus tard.',
+  'error.queued': 'Signalement non envoyé',
   'error.required': 'Ce champ est requis.',
-  'error.contactRequired':
-    'Indiquez un e-mail ou un téléphone, sinon nous ne pourrons pas vous joindre.',
+  'error.contactRequired': 'Indiquez un e-mail ou un téléphone.',
 
-  'privacy.retention': 'Vos coordonnées sont supprimées automatiquement après clôture.',
+  'privacy.retention':
+    'Ce que vous saisissez est enregistré dans la base de données de cette démonstration et supprimé automatiquement après {days} jours. Aucune entreprise ferroviaire ne le reçoit. Pour essayer, une adresse inventée suffit.',
 
   // ── Website (public site, not the app) ─────────────────────────────────────
   'site.nav.home': 'Accueil',
   'site.nav.how': 'Comment ça marche',
   'site.nav.research': 'Recherche',
-  'site.nav.app': 'Signaler une perte',
+  'site.nav.app': 'Essayer le signalement',
   'site.skipToContent': 'Aller au contenu',
 
   'site.hero.title': 'Oublié ne veut pas dire perdu.',
   'site.hero.lead':
     'Qui oublie quelque chose dans le train n’a aucun moyen de joindre la personne qui le trouve. C’est précisément cette lacune que comble ce concept — en une étape, pendant que le trajet dure encore.',
-  'site.hero.cta': 'Signaler une perte',
+  'site.hero.cta': 'Essayer le signalement',
   'site.hero.ctaSecondary': 'Voir les preuves',
 
   'site.problem.title': 'Le problème n’est pas l’appariement.',
@@ -428,15 +441,15 @@ const fr: Record<MessageKey, string> = {
   'site.thesis.source': 'Source',
 
   'site.steps.title': 'Une étape, pendant que le train roule encore',
-  'site.steps.1.title': 'Le trajet est déjà connu',
+  'site.steps.1.title': 'Le signalement est lié au trajet',
   'site.steps.1.body':
-    'Le billet, l’enregistrement EasyRide ou la dernière liaison choisie donnent le train et l’heure. Sans billet, le trajet se choisit dans l’horaire réel.',
-  'site.steps.2.title': 'Signaler en une saisie',
+    'L’arrêt et l’heure approximative suffisent : le formulaire propose alors des trajets tirés de l’horaire publié. Dans cette démonstration, l’horaire n’est chargé à la main que pour quelques jours (état au 28.12.2026 : le dernier est le 12.09.2026) ; pour les autres jours, aucune proposition n’apparaît. La reprise depuis le billet ou l’enregistrement est conçue, pas construite.',
+  'site.steps.2.title': 'Signaler sans compte',
   'site.steps.2.body':
-    'Une catégorie et une brève description suffisent. Pas de compte, pas de formulaire sur plusieurs pages.',
-  'site.steps.3.title': 'La déclaration atteint les personnes présentes',
+    'Une catégorie, une brève description et un contact suffisent. Pas de compte ; quatre étapes courtes sur une seule page.',
+  'site.steps.3.title': 'Le signalement doit atteindre les personnes présentes',
   'site.steps.3.body':
-    'Le personnel de bord voit la déclaration en temps réel et peut chercher avant que le train n’atteigne son terminus. Les autres voyageurs du même trajet peuvent choisir d’être notifiés.',
+    'Ce qui est construit : une vue du personnel où le signalement apparaît aussitôt, pour que le personnel de bord puisse chercher avant que le train n’atteigne son terminus. Aucune entreprise ferroviaire ne l’utilise : aujourd’hui, personne ne cherche. La notification volontaire des autres voyageurs est conçue, pas construite.',
 
   'site.notify.title': 'Qui est notifié — et qui ne l’est pas',
   'site.notify.crew': 'Personnel de bord sur ce trajet',
@@ -453,7 +466,7 @@ const fr: Record<MessageKey, string> = {
 
   'site.research.title': 'Ce à quoi nous nous tenons',
   'site.research.lead':
-    'Chaque chiffre de cette page a une source, ou il est signalé comme une hypothèse. Ce n’est pas une posture, c’est un test qui fait échouer le build.',
+    'Chaque chiffre de cette page porte une source, ou il est signalé comme une hypothèse. Un test exige l’indication de la source ; il ne vérifie pas si la source contient encore le chiffre.',
   'site.research.published': 'Établi',
   'site.research.measured': 'Mesuré ici',
   'site.research.assumption': 'Hypothèse — non mesurée',
@@ -467,7 +480,7 @@ const fr: Record<MessageKey, string> = {
 
   'site.status.title': 'Ce qui fonctionne, et ce qui est conçu',
   'site.status.lead':
-    'Un concept qui ne dit pas quelle moitié existe déjà est un leurre mieux composé. C’est pourquoi c’est indiqué à chaque point.',
+    'Un concept qui ne dit pas quelle moitié existe déjà est un leurre mieux composé. C’est pourquoi c’est indiqué à chaque point. « Construit » veut dire : fonctionne dans cette démonstration, pas chez une entreprise ferroviaire.',
   'site.status.built': 'Construit et fonctionnel',
   'site.status.designed': 'Conçu, non construit',
 
@@ -518,17 +531,17 @@ const fr: Record<MessageKey, string> = {
     'Les déclarations, images et coordonnées portent un délai de suppression sous forme de colonne de base de données, avec purge planifiée.',
   'site.footer.language': 'Langue',
 
-  'site.app.title': 'Signaler une perte',
+  'site.app.title': 'Essayer le signalement de perte',
   'site.app.lead':
-    'Deux minutes, sans compte. Si vous vous souvenez du trajet, cela suffit ; sinon, l’horaire vous aide.',
+    'Quatre étapes courtes, sans compte : trajet, objet, emplacement dans le véhicule, contact. Si vous ne vous souvenez plus du trajet, cela fonctionne aussi sans.',
   'site.app.asideTitle': 'Ce qui se passe ensuite',
   'site.app.asideBody':
-    'Le personnel de bord de ce trajet voit la déclaration en temps réel et peut chercher avant que le train n’atteigne son terminus. Vous recevez un numéro de référence ; vos données restent privées.',
+    'Dans cette démonstration : le signalement est enregistré et apparaît sur une vue du personnel qu’aucune entreprise ferroviaire n’utilise. Personne ne cherche, personne ne vous contacte. Vous recevez un numéro de référence.',
 
   // ── Free-text report assistant ─────────────────────────────────────────────
   'assist.title': 'Plutôt avec vos propres mots ?',
   'assist.hint':
-    'Décrivez ce qui s’est passé — les champs ci-dessous seront préremplis à partir de votre texte. Vous pouvez tout modifier.',
+    'Décrivez ce qui s’est passé — les champs ci-dessous seront préremplis à partir de votre texte. Vous pouvez tout modifier. Votre texte est envoyé pour cela à un service d’IA externe.',
   'assist.placeholder':
     'Par exemple : j’ai oublié mon sac à dos noir ce matin peu avant huit heures dans l’IC 8 de Berne à Zurich, voiture 5.',
   'assist.action': 'Préremplir le formulaire',
@@ -583,7 +596,11 @@ const it: Record<MessageKey, string> = {
   'area.entrance': 'Entrata',
   'area.unknown': 'Non so',
 
-  'app.conceptNotice': 'Concetto indipendente — non è un prodotto ufficiale',
+  'app.conceptNotice':
+    'Concetto indipendente, non un servizio in esercizio: nessun personale ferroviario vede le segnalazioni e nessuno cerca.',
+  'app.conceptNotOperator': 'Non è un sito ufficiale di {operator}.',
+  'app.conceptRealService': 'Ha davvero perso qualcosa? Al servizio oggetti smarriti di {operator}',
+  'app.conceptTitle': 'concetto, non un servizio',
   'app.skipToContent': 'Vai al contenuto',
 
   'nav.report': 'Segnala',
@@ -595,7 +612,7 @@ const it: Record<MessageKey, string> = {
   'report.step.journey': 'Quale corsa?',
   'report.step.what': 'Che cosa ha perso?',
   'report.step.where': 'Dove nel veicolo?',
-  'report.step.contact': 'Come possiamo contattarla?',
+  'report.step.contact': 'I suoi dati di contatto',
   'report.field.station': 'Fermata',
   'report.field.stationHint': 'Dove è salito o sceso?',
   'report.field.time': 'Ora approssimativa',
@@ -609,11 +626,12 @@ const it: Record<MessageKey, string> = {
   'report.field.seat': 'Posto',
   'report.field.email': 'E-mail',
   'report.field.phone': 'Telefono',
-  'report.submit': 'Segnala la perdita',
+  'report.submit': 'Invia la segnalazione di prova',
   'report.submitting': 'Invio in corso…',
-  'report.success.title': 'Segnalazione registrata',
+  'report.success.title': 'Segnalazione di prova salvata',
   'report.success.reference': 'Il suo riferimento',
-  'report.success.keepReference': 'Annoti questo riferimento — le serve per verificare lo stato.',
+  'report.success.keepReference':
+    'Questa è una dimostrazione: nessun personale ferroviario ha ricevuto la segnalazione, nessuno cerca l’oggetto e nessuno la contatterà. Se ha davvero perso qualcosa, si rivolga al servizio oggetti smarriti dell’impresa ferroviaria.',
 
   'trip.suggest.heading': 'Di quale corsa si trattava?',
   'trip.suggest.none': 'Nessuna corsa trovata. Modifichi ora o fermata.',
@@ -647,24 +665,26 @@ const it: Record<MessageKey, string> = {
   'staff.notFound': 'Non trovato',
 
   'error.generic': 'Si è verificato un errore. Riprovi.',
-  'error.offline': 'Non connesso. La segnalazione sarà inviata al ritorno della rete.',
-  'error.queued': 'Salvata offline — sarà inviata automaticamente.',
+  'error.offline':
+    'Non connesso. La segnalazione non è stata confermata e non sarà reinviata; la compili di nuovo più tardi.',
+  'error.queued': 'Segnalazione non inviata',
   'error.required': 'Questo campo è obbligatorio.',
-  'error.contactRequired': 'Indichi e-mail o telefono, altrimenti non potremo contattarla.',
+  'error.contactRequired': 'Indichi e-mail o telefono.',
 
-  'privacy.retention': 'I suoi dati di contatto vengono cancellati automaticamente alla chiusura.',
+  'privacy.retention':
+    'Ciò che inserisce viene salvato nella banca dati di questa dimostrazione e cancellato automaticamente dopo {days} giorni. Nessuna impresa ferroviaria lo riceve. Per provare basta un indirizzo inventato.',
 
   // ── Website (public site, not the app) ─────────────────────────────────────
   'site.nav.home': 'Inizio',
   'site.nav.how': 'Come funziona',
   'site.nav.research': 'Ricerca',
-  'site.nav.app': 'Segnala una perdita',
+  'site.nav.app': 'Provare la segnalazione',
   'site.skipToContent': 'Vai al contenuto',
 
   'site.hero.title': 'Dimenticato non significa perduto.',
   'site.hero.lead':
     'Chi dimentica qualcosa in treno non ha modo di raggiungere la persona che lo trova. È proprio questa lacuna che questo concetto colma — in un solo passaggio, mentre il viaggio è ancora in corso.',
-  'site.hero.cta': 'Segnala una perdita',
+  'site.hero.cta': 'Provare la segnalazione',
   'site.hero.ctaSecondary': 'Guarda le evidenze',
 
   'site.problem.title': 'Il problema non è l’abbinamento.',
@@ -678,15 +698,15 @@ const it: Record<MessageKey, string> = {
   'site.thesis.source': 'Fonte',
 
   'site.steps.title': 'Un passaggio, mentre il treno è ancora in viaggio',
-  'site.steps.1.title': 'Il viaggio è già noto',
+  'site.steps.1.title': 'La segnalazione è legata al viaggio',
   'site.steps.1.body':
-    'Biglietto, check-in EasyRide o l’ultima connessione scelta indicano treno e orario. Senza biglietto, il viaggio si sceglie dall’orario reale.',
-  'site.steps.2.title': 'Segnalare con un solo inserimento',
+    'Bastano la fermata e l’ora approssimativa: il modulo propone allora i viaggi dell’orario pubblicato. In questa dimostrazione l’orario è caricato a mano solo per singoli giorni (stato al 28.12.2026: l’ultimo è il 12.09.2026); per gli altri giorni non compare alcuna proposta. La ripresa da biglietto o check-in è progettata, non costruita.',
+  'site.steps.2.title': 'Segnalare senza account',
   'site.steps.2.body':
-    'Bastano una categoria e una breve descrizione. Nessun account, nessun modulo su più pagine.',
-  'site.steps.3.title': 'La segnalazione raggiunge chi è nelle vicinanze',
+    'Bastano una categoria, una breve descrizione e un contatto. Nessun account; quattro brevi passaggi su una sola pagina.',
+  'site.steps.3.title': 'La segnalazione deve raggiungere chi è nelle vicinanze',
   'site.steps.3.body':
-    'Il personale di bordo vede la segnalazione in tempo reale e può cercare prima che il treno raggiunga il capolinea. Gli altri viaggiatori dello stesso viaggio possono scegliere di essere avvisati.',
+    'È costruita una vista del personale in cui la segnalazione compare subito, perché il personale di bordo possa cercare prima che il treno raggiunga il capolinea. Nessuna impresa ferroviaria la utilizza: oggi nessuno cerca. L’avviso volontario agli altri viaggiatori è progettato, non costruito.',
 
   'site.notify.title': 'Chi viene avvisato — e chi no',
   'site.notify.crew': 'Personale di bordo su questo viaggio',
@@ -703,7 +723,7 @@ const it: Record<MessageKey, string> = {
 
   'site.research.title': 'A che cosa ci atteniamo',
   'site.research.lead':
-    'Ogni cifra su questa pagina ha una fonte, oppure è contrassegnata come ipotesi. Non è una posa: è un test che fa fallire la build.',
+    'Ogni cifra su questa pagina riporta una fonte, oppure è contrassegnata come ipotesi. Un test esige l’indicazione della fonte; non verifica se la fonte riporti ancora la cifra.',
   'site.research.published': 'Documentato',
   'site.research.measured': 'Misurato qui',
   'site.research.assumption': 'Ipotesi — non misurata',
@@ -717,7 +737,7 @@ const it: Record<MessageKey, string> = {
 
   'site.status.title': 'Che cosa funziona e che cosa è progettato',
   'site.status.lead':
-    'Un concetto che non dice quale metà esiste già è un’imitazione con una composizione migliore. Per questo è indicato a ogni punto.',
+    'Un concetto che non dice quale metà esiste già è un’imitazione con una composizione migliore. Per questo è indicato a ogni punto. «Costruito» significa: funziona in questa dimostrazione, non presso un’impresa ferroviaria.',
   'site.status.built': 'Costruito e funzionante',
   'site.status.designed': 'Progettato, non costruito',
 
@@ -768,17 +788,17 @@ const it: Record<MessageKey, string> = {
     'Segnalazioni, immagini e dati di contatto portano un termine di cancellazione come colonna del database, con eliminazione pianificata.',
   'site.footer.language': 'Lingua',
 
-  'site.app.title': 'Segnala una perdita',
+  'site.app.title': 'Provare la segnalazione di smarrimento',
   'site.app.lead':
-    'Due minuti, senza account. Se ricorda la corsa, basta questo; altrimenti l’orario è di aiuto.',
+    'Quattro brevi passaggi, senza account: corsa, oggetto, posto nel veicolo, contatto. Se non ricorda più la corsa, si può proseguire anche senza.',
   'site.app.asideTitle': 'Che cosa succede dopo',
   'site.app.asideBody':
-    'Il personale di bordo di questa corsa vede la segnalazione in tempo reale e può cercare prima che il treno raggiunga il capolinea. Riceverà un numero di riferimento; i suoi dati restano privati.',
+    'In questa dimostrazione: la segnalazione viene salvata e compare su una vista del personale che nessuna impresa ferroviaria utilizza. Nessuno cerca, nessuno la contatta. Riceve un numero di riferimento.',
 
   // ── Free-text report assistant ─────────────────────────────────────────────
   'assist.title': 'Preferisce con parole sue?',
   'assist.hint':
-    'Descriva che cosa è successo — i campi qui sotto verranno precompilati dal suo testo. Può modificare tutto.',
+    'Descriva che cosa è successo — i campi qui sotto verranno precompilati dal suo testo. Può modificare tutto. Per farlo, il suo testo viene inviato a un servizio di IA esterno.',
   'assist.placeholder':
     'Per esempio: stamattina poco prima delle otto ho dimenticato il mio zaino nero sull’IC 8 da Berna a Zurigo, carrozza 5.',
   'assist.action': 'Precompila il modulo',
@@ -833,7 +853,11 @@ const en: Record<MessageKey, string> = {
   'area.entrance': 'Entrance',
   'area.unknown': "Don't know",
 
-  'app.conceptNotice': 'Independent concept — not an official product',
+  'app.conceptNotice':
+    'Independent concept, not a service in operation: no railway staff see a report, and nobody searches.',
+  'app.conceptNotOperator': 'Not an official site of {operator}.',
+  'app.conceptRealService': 'Really lost something? Go to the lost property service of {operator}',
+  'app.conceptTitle': 'concept, not a service',
   'app.skipToContent': 'Skip to content',
 
   'nav.report': 'Report',
@@ -845,7 +869,7 @@ const en: Record<MessageKey, string> = {
   'report.step.journey': 'Which journey?',
   'report.step.what': 'What did you lose?',
   'report.step.where': 'Where in the vehicle?',
-  'report.step.contact': 'How can we reach you?',
+  'report.step.contact': 'Your contact details',
   'report.field.station': 'Stop',
   'report.field.stationHint': 'Where did you get on or off?',
   'report.field.time': 'Approximate time',
@@ -859,11 +883,12 @@ const en: Record<MessageKey, string> = {
   'report.field.seat': 'Seat',
   'report.field.email': 'Email',
   'report.field.phone': 'Phone',
-  'report.submit': 'Report the loss',
+  'report.submit': 'Send the test report',
   'report.submitting': 'Sending…',
-  'report.success.title': 'Report filed',
+  'report.success.title': 'Test report saved',
   'report.success.reference': 'Your reference',
-  'report.success.keepReference': 'Note this reference — you need it to check the status.',
+  'report.success.keepReference':
+    'This is a demonstration: no railway staff received the report, nobody is searching for the item, and nobody will contact you. If you really lost something, go to the railway’s own lost property service.',
 
   'trip.suggest.heading': 'Which journey was it?',
   'trip.suggest.none': 'No journey found. Adjust the time or the stop.',
@@ -897,24 +922,26 @@ const en: Record<MessageKey, string> = {
   'staff.notFound': 'Not found',
 
   'error.generic': 'Something went wrong. Please try again.',
-  'error.offline': 'Offline. Your report will be sent as soon as you are back online.',
-  'error.queued': 'Saved offline — will send automatically.',
+  'error.offline':
+    'Offline. The report was not confirmed and will not be re-sent; please fill it in again later.',
+  'error.queued': 'Report not sent',
   'error.required': 'This field is required.',
-  'error.contactRequired': 'Give an email or a phone number, or we cannot tell you if it turns up.',
+  'error.contactRequired': 'Give an email or a phone number.',
 
-  'privacy.retention': 'Your contact details are deleted automatically once the case closes.',
+  'privacy.retention':
+    'What you enter is stored in this demonstration’s database and deleted automatically after {days} days. No railway company receives it. To try it out, an invented address is enough.',
 
   // ── Website (public site, not the app) ─────────────────────────────────────
   'site.nav.home': 'Home',
   'site.nav.how': 'How it works',
   'site.nav.research': 'Research',
-  'site.nav.app': 'Report a loss',
+  'site.nav.app': 'Try the report form',
   'site.skipToContent': 'Skip to content',
 
   'site.hero.title': 'Left behind is not lost.',
   'site.hero.lead':
     'Someone who forgets something on a train has no way to reach the person who finds it. That is the gap this concept closes — in one step, while the journey is still running.',
-  'site.hero.cta': 'Report a loss',
+  'site.hero.cta': 'Try the report form',
   'site.hero.ctaSecondary': 'See the evidence',
 
   'site.problem.title': 'The problem is not matching.',
@@ -928,15 +955,15 @@ const en: Record<MessageKey, string> = {
   'site.thesis.source': 'Source',
 
   'site.steps.title': 'One step, while the train is still moving',
-  'site.steps.1.title': 'The journey is already known',
+  'site.steps.1.title': 'The report is tied to the journey',
   'site.steps.1.body':
-    'A ticket, an EasyRide check-in or the last connection chosen gives the train and the time. Without a ticket, the journey is picked from the real timetable.',
-  'site.steps.2.title': 'Report in a single entry',
+    'A stop and a rough time are enough: the form then proposes journeys from the published timetable. In this demonstration the timetable is loaded by hand for single days only (as of 28 December 2026: the last is 12 September 2026); for other days no proposal appears. Taking the journey from a ticket or a check-in is designed, not built.',
+  'site.steps.2.title': 'Report without an account',
   'site.steps.2.body':
-    'A category and a short description are enough. No account, no multi-page form.',
-  'site.steps.3.title': 'The report reaches whoever is nearby',
+    'A category, a short description and a contact are enough. No account; four short steps on one page.',
+  'site.steps.3.title': 'The report is meant to reach whoever is nearby',
   'site.steps.3.body':
-    'Crew on that journey see it in real time and can search before the train reaches its turnaround. Fellow passengers on the same journey can opt in to be notified.',
+    'What is built: a staff view where the report appears at once, so crew can search before the train reaches its turnaround. No railway company uses it: today nobody searches. Opt-in alerts for fellow passengers are designed, not built.',
 
   'site.notify.title': 'Who is notified — and who is not',
   'site.notify.crew': 'Crew on this journey',
@@ -952,7 +979,7 @@ const en: Record<MessageKey, string> = {
 
   'site.research.title': 'What we hold ourselves to',
   'site.research.lead':
-    'Every number on this site has a source, or it is labelled an assumption. That is not a posture — it is a test that turns the build red.',
+    'Every number on this site carries a source, or it is labelled an assumption. A test requires the source to be on file; it does not check that the source still carries the number.',
   'site.research.published': 'Established',
   'site.research.measured': 'Measured here',
   'site.research.assumption': 'Assumption — not measured',
@@ -966,7 +993,7 @@ const en: Record<MessageKey, string> = {
 
   'site.status.title': 'What runs, and what is designed',
   'site.status.lead':
-    'A concept that does not say which half already exists is a mock-up with better typesetting. So it is stated at every point.',
+    'A concept that does not say which half already exists is a mock-up with better typesetting. So it is stated at every point. “Built” means: it runs in this demonstration, not at a railway company.',
   'site.status.built': 'Built and running',
   'site.status.designed': 'Designed, not built',
 
@@ -1017,17 +1044,17 @@ const en: Record<MessageKey, string> = {
     'Reports, images and contact details carry a deletion deadline as a database column, with a scheduled purge.',
   'site.footer.language': 'Language',
 
-  'site.app.title': 'Report a loss',
+  'site.app.title': 'Try the loss report',
   'site.app.lead':
-    'Two minutes, no account. If you still know the journey that is enough; if not, the timetable will help.',
+    'Four short steps, no account: journey, item, place in the vehicle, contact. If you no longer know the journey, it works without one.',
   'site.app.asideTitle': 'What happens next',
   'site.app.asideBody':
-    'Crew on that journey see the report in real time and can search before the train reaches its turnaround. You get a reference number; your details stay private.',
+    'In this demonstration: the report is stored and appears on a staff view that no railway company uses. Nobody searches, nobody contacts you. You get a reference number.',
 
   // ── Free-text report assistant ─────────────────────────────────────────────
   'assist.title': 'Rather use your own words?',
   'assist.hint':
-    'Describe what happened — the fields below will be filled in from your text. You can change anything.',
+    'Describe what happened — the fields below will be filled in from your text. You can change anything. Your text is sent to an external AI service to do this.',
   'assist.placeholder':
     'For example: I left my black rucksack on the IC 8 from Bern to Zurich just before eight this morning, in coach 5.',
   'assist.action': 'Fill in the form',

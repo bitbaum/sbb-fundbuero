@@ -108,6 +108,14 @@ const SCIENCE_COHN: Source = {
   year: 2019,
 };
 
+/** `year` is the year the two figures describe; the article itself is from December 2025. */
+const WATSON_FUNDZENTRALE: Source = {
+  publisher: 'watson',
+  title: 'Fundgegenstände im Zug: SBB erhöht Preise für verlorene Dinge',
+  url: 'https://www.watson.ch/schweiz/oev/327531280-fundgegenstaende-im-zug-sbb-erhoeht-preise-fuer-verlorene-dinge',
+  year: 2024,
+};
+
 export const EVIDENCE: readonly Evidence[] = [
   // ── The gap ───────────────────────────────────────────────────────────────
   {
@@ -115,24 +123,18 @@ export const EVIDENCE: readonly Evidence[] = [
     kind: 'published',
     claim: 'research.items-handed-in.claim',
     value: '~130 000',
-    source: {
-      publisher: 'watson',
-      title: 'Fundgegenstände im Zug: SBB erhöht Preise für verlorene Dinge',
-      url: 'https://www.watson.ch/schweiz/oev/327531280-fundgegenstaende-im-zug-sbb-erhoeht-preise-fuer-verlorene-dinge',
-      year: 2024,
-    },
+    source: WATSON_FUNDZENTRALE,
   },
   {
     id: 'reunited-share',
     kind: 'published',
     claim: 'research.reunited-share.claim',
     value: '~60%',
-    source: {
-      publisher: 'SWI swissinfo.ch',
-      title: 'Der Fundus der SBB-Fundsachen gleicht einer Wundertüte',
-      url: 'https://www.swissinfo.ch/ger/fundus-der-sbb-fundsachen-gleicht-einer-wundertuete/43375672',
-      year: 2024,
-    },
+    // The same article as the entry above: "Im letzten Jahr wurden rund 60
+    // Prozent der Fundgegenstände an die Besitzer zurückgegeben" (read
+    // 2026-12-28). This entry used to cite a 2017 swissinfo article, which
+    // gives 52.3% for 2016 and does not contain the 60% at all.
+    source: WATSON_FUNDZENTRALE,
     limit: 'research.reunited-share.limit',
   },
   {
@@ -140,11 +142,15 @@ export const EVIDENCE: readonly Evidence[] = [
     kind: 'published',
     claim: 'research.reports-vs-finds.claim',
     value: '~180 000 / ~120 000',
+    // The vendor's page about THIS operator's service: "120,000 items found
+    // and 180,000 items lost reported every year" (read 2026-12-28; the page
+    // is dated 2017, the figures themselves carry no year). The link used to
+    // point at the vendor's page about another railway, which no longer exists.
     source: {
       publisher: 'RUBICON',
-      title: 'Lost property service — Nova Find',
-      url: 'https://www.rubicon.eu/en/portfolio-item/lost-property-service-osterreichische-bundesbahnen/',
-      year: null,
+      title: 'Lost property service of the Swiss Federal Railways SBB',
+      url: 'https://www.rubicon.eu/en/portfolio-item/lost-property-service-of-the-swiss-federal-railways-sbb/',
+      year: 2017,
     },
     limit: 'research.reports-vs-finds.limit',
   },
@@ -206,11 +212,13 @@ export const EVIDENCE: readonly Evidence[] = [
     kind: 'measured',
     claim: 'research.journeys-loaded.claim',
     value: '6 704 / 9 034',
+    // The feed the README's import ran against (version 20260905, operating
+    // day 2026-09-10). The 2024 dataset page this pointed at is gone.
     source: {
       publisher: 'Open Data Platform Mobility Switzerland',
-      title: 'GTFS timetable feed (opentransportdata.swiss)',
-      url: 'https://opentransportdata.swiss/en/dataset/timetable-2024-gtfs2020',
-      year: 2024,
+      title: 'GTFS timetable feed 2026 (opentransportdata.swiss)',
+      url: 'https://data.opentransportdata.swiss/dataset/timetable-2026-gtfs2020',
+      year: 2026,
     },
     limit: 'research.journeys-loaded.limit',
   },
