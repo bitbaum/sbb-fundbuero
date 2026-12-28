@@ -25,6 +25,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { DescribeFirst } from '@/components/report/DescribeFirst';
 import { ProseField } from '@/components/ui/ProseField';
+import { DELETION_POLICY } from '@/lib/domain/retention';
 import { useLocale, useT } from '@/lib/i18n/LocaleProvider';
 import {
   REPORT_STEPS,
@@ -66,7 +67,19 @@ type Submission =
   | { state: 'failed'; message: string }
   | { state: 'done'; reference: string; possibleMatches: number; seconds: number | null };
 
-export function ReportFlow() {
+/**
+ * The operator's real lost-property service, resolved on the server and handed
+ * down: a client component may not read the tenant (see SiteHeader).
+ */
+export type RealService = { url: string; label: string };
+
+/** How long a stored report is kept, written into the sentence that says so. */
+function useRetentionNote(): string {
+  const t = useT();
+  return t('privacy.retention').replace('{days}', String(DELETION_POLICY.openReportDays));
+}
+
+export function ReportFlow({ realService }: { realService: RealService | null }) {
   const t = useT();
   const { locale } = useLocale();
 
@@ -167,7 +180,7 @@ export function ReportFlow() {
   }, [draft, locale, t, timing]);
 
   if (submission.state === 'done') {
-    return <Done submission={submission} />;
+    return <Done submission={submission} realService={realService} />;
   }
 
   if (submission.state === 'queued') {
@@ -286,8 +299,15 @@ export function ReportFlow() {
   );
 }
 
-function Done({ submission }: { submission: Extract<Submission, { state: 'done' }> }) {
+function Done({
+  submission,
+  realService,
+}: {
+  submission: Extract<Submission, { state: 'done' }>;
+  realService: RealService | null;
+}) {
   const t = useT();
+  const retentionNote = useRetentionNote();
   return (
     <section className="px-4 py-8" aria-live="polite">
       <h1 className="text-app-xl font-semibold text-app-charcoal mb-4">
@@ -298,7 +318,20 @@ function Done({ submission }: { submission: Extract<Submission, { state: 'done' 
       <p className="text-app-2xl font-mono font-semibold text-app-charcoal tracking-wider my-2">
         {submission.reference}
       </p>
-      <p className="text-app-base text-app-granite mb-6">{t('report.success.keepReference')}</p>
+      {/* The confirmation is where a person decides whether to wait. Nobody
+          acts on a report here, so it says that, and where the real service is. */}
+      <p className="text-app-base text-app-charcoal mb-4">{t('report.success.keepReference')}</p>
+      {realService && (
+        <p className="text-app-base mb-6">
+          <a
+            href={realService.url}
+            rel="noreferrer"
+            className="font-semibold text-brand underline underline-offset-2"
+          >
+            {realService.label}
+          </a>
+        </p>
+      )}
 
       {submission.possibleMatches > 0 && (
         <p className="card-app p-4 text-app-base text-app-charcoal mb-4">
@@ -306,7 +339,7 @@ function Done({ submission }: { submission: Extract<Submission, { state: 'done' 
         </p>
       )}
 
-      <p className="text-app-sm text-app-granite">{t('privacy.retention')}</p>
+      <p className="text-app-sm text-app-granite">{retentionNote}</p>
 
       {submission.seconds !== null && (
         // Shown, not hidden in telemetry. Time-to-report is the product metric
@@ -595,6 +628,7 @@ function ContactStep({
   onChange: (patch: Partial<ReportDraft>) => void;
 }) {
   const t = useT();
+  const retentionNote = useRetentionNote();
   const missing = draft.email.trim() === '' && draft.phone.trim() === '';
 
   return (
@@ -631,7 +665,7 @@ function ContactStep({
         </p>
       )}
 
-      <p className="text-app-sm text-app-granite mt-6">{t('privacy.retention')}</p>
+      <p className="text-app-sm text-app-granite mt-6">{retentionNote}</p>
     </>
   );
 }

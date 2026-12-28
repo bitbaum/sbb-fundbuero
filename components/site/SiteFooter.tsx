@@ -81,8 +81,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
                 <strong className="font-semibold text-app-charcoal">
                   {t('site.footer.concept')}
                 </strong>{' '}
-                {/* "von <Name>" avoids declining a name that is a free string. */}
-                Kein offizielles Produkt von {tenant.wordmark}.
+                {t('app.conceptNotOperator').replace('{operator}', tenant.wordmark)}
               </>
             ) : (
               t('site.footer.concept')

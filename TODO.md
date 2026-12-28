@@ -94,6 +94,11 @@ Nothing here is optional before this is described to anyone as working.
       artefact. `isConcept: true` must keep emitting the "unabhängiges Konzept"
       notice and `noindex`. Revisit before any tenant with `isConcept: true` is
       served on a public URL.
+      **2026-12-28: it is.** The public deployment runs with
+      `NEXT_PUBLIC_TENANT=sbb`, against the rule in `lib/tenant.ts`. Until the
+      owner decides (unset the variable on the box, or keep the livery), every
+      page carries the notice above its header, the title says "Konzept, kein
+      Dienst", and the notice links the operator's real lost-property service.
 
 ---
 

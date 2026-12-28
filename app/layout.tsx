@@ -3,7 +3,7 @@ import Script from 'next/script';
 
 import { LocaleProvider } from '@/lib/i18n/LocaleProvider';
 import { resolveLocale } from '@/lib/i18n/server';
-import { translate } from '@/lib/i18n';
+import { DEFAULT_LOCALE, translate } from '@/lib/i18n';
 import { tenant } from '@/lib/tenant';
 import './globals.css';
 
@@ -15,14 +15,23 @@ import './globals.css';
  */
 const SITE_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://sbbfundbuero.orangecat.ch';
 
+/**
+ * A build carrying someone else's trademark says what it is in the one place
+ * a shared link and a browser tab show: the title. Metadata is serialised
+ * without a request, so it carries the reference locale.
+ */
+const SITE_TITLE = tenant.isConcept
+  ? `${tenant.productName} (${translate(DEFAULT_LOCALE, 'app.conceptTitle')})`
+  : tenant.productName;
+
 // Every operator-facing string comes from the tenant SSOT (lib/tenant.ts).
 // Nothing here names an operator.
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: tenant.productName,
+  title: SITE_TITLE,
   description: tenant.description,
   openGraph: {
-    title: tenant.productName,
+    title: SITE_TITLE,
     description: tenant.description,
     url: SITE_URL,
     siteName: tenant.productName,
