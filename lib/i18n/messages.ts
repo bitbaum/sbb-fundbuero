@@ -183,7 +183,7 @@ const de = {
   'site.notify.title': 'Wer benachrichtigt wird — und wer nicht',
   'site.notify.crew': 'Zugpersonal auf dieser Fahrt',
   'site.notify.crewNote':
-    'Referenz, Kategorie und Ort. Nie Beschreibung, Kontaktdaten oder Kennzeichen.',
+    'Nur im Konzept: Heute sieht kein Zugpersonal eine Meldung. Vorgesehen sind Referenz, Kategorie und Ort, nie Beschreibung, Kontaktdaten oder Kennzeichen.',
   'site.notify.passengers': 'Mitreisende, die es aktiviert haben',
   'site.notify.passengersNote': 'Nur freiwillig, nur für dieselbe Fahrt, jederzeit abschaltbar.',
   'site.notify.public': 'Öffentliche Liste der Fundstücke',
@@ -454,7 +454,7 @@ const fr: Record<MessageKey, string> = {
   'site.notify.title': 'Qui est notifié — et qui ne l’est pas',
   'site.notify.crew': 'Personnel de bord sur ce trajet',
   'site.notify.crewNote':
-    'Référence, catégorie et lieu. Jamais la description, les coordonnées ou un identifiant.',
+    'Dans le concept seulement : aujourd’hui, aucun personnel de bord ne voit de signalement. Sont prévus la référence, la catégorie et le lieu, jamais la description, les coordonnées ou un identifiant.',
   'site.notify.passengers': 'Voyageurs qui l’ont activé',
   'site.notify.passengersNote':
     'Uniquement volontaire, uniquement pour le même trajet, désactivable à tout moment.',
@@ -711,7 +711,7 @@ const it: Record<MessageKey, string> = {
   'site.notify.title': 'Chi viene avvisato — e chi no',
   'site.notify.crew': 'Personale di bordo su questo viaggio',
   'site.notify.crewNote':
-    'Riferimento, categoria e luogo. Mai la descrizione, i contatti o un identificativo.',
+    'Solo nel concetto: oggi nessun personale di bordo vede una segnalazione. Sono previsti riferimento, categoria e luogo, mai la descrizione, i contatti o un identificativo.',
   'site.notify.passengers': 'Viaggiatori che lo hanno attivato',
   'site.notify.passengersNote':
     'Solo volontario, solo per lo stesso viaggio, disattivabile in qualsiasi momento.',
@@ -968,7 +968,7 @@ const en: Record<MessageKey, string> = {
   'site.notify.title': 'Who is notified — and who is not',
   'site.notify.crew': 'Crew on this journey',
   'site.notify.crewNote':
-    'Reference, category and location. Never a description, a contact detail or an identifier.',
+    'In the concept only: today no train crew sees a report. The design shows them reference, category and location, never a description, a contact detail or an identifier.',
   'site.notify.passengers': 'Passengers who opted in',
   'site.notify.passengersNote': 'Opt-in only, same journey only, switchable off at any time.',
   'site.notify.public': 'A public list of found items',
