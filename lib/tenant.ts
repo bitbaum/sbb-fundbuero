@@ -89,7 +89,8 @@ export const TENANTS: Record<TenantId, Tenant> = {
     operatorCode: 'SBB',
     themeColor: '#EB0000',
     isConcept: true,
-    lostPropertyUrl: 'https://www.sbb.ch/fundservice',
+    lostPropertyUrl:
+      'https://www.sbb.ch/de/hilfe-und-kontakt/fundbuero/verlustmeldung-erfassen.html',
   },
 };
 
